@@ -1,0 +1,23 @@
+{
+  "overdue": "Contact your lender immediately to discuss a payment plan for your overdue bill.",
+  "payment": "Set aside funds for your upcoming bill before spending on non-essential items.",
+  "error": "Review your credit report and file a dispute if you find incorrect information.",
+  "balance": "After required bills, test an affordable extra payment on the card using the largest share of its limit.",
+  "consistency": "Set a recurring reminder a few days before each due date so you have time to check the balance.",
+  "enquiries": "Limit your new credit applications to avoid multiple hard credit enquiries in short succession.",
+  "monitor": "Compare your current credit report against previous versions to spot any unexpected changes.",
+  "history": "Keep payment records and check that your account opening dates are reported correctly.",
+  "unknown": "Check your latest monthly statement to find the accurate credit limit for your account.",
+  "budget": "Lower the extra payment in the simulator until it fits your available budget after existing commitments.",
+  "rising": "Track your daily expenses to prevent your credit card balance from growing too quickly.",
+  "falling": "Check whether this repayment still fits once interest, fees and required payments are included.",
+  "flat": "Review your recent transaction history to see if new spending matches your monthly payments.",
+  "baseline": "Record a check-in now and another next month to compare balances.",
+  "progressDown": "Review your recent statements to confirm which specific accounts contributed to your lower balance.",
+  "progressUp": "Check your latest statement for any new charges or fees that increased your total balance.",
+  "progressFlat": "Compare your recent spending and payment amounts to understand why your balance remains unchanged.",
+  "fees": "Compare interest saved with all switching costs. The current estimate shows no net saving.",
+  "savings": "Ask for a written fee breakdown and check it against your estimate before deciding.",
+  "principal": "Use your current outstanding balance amount to get an accurate comparison of loan options.",
+  "zeroBudget": "Protect required payments first. If a bill is unaffordable, contact your lender before the due date."
+}
