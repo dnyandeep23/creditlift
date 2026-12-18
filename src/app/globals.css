@@ -3765,3 +3765,235 @@ main {
   background: var(--surface-glass);
   color: var(--forest);
 }
+
+/* CreditLift Loading Screen */
+.loading-screen {
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+}
+.loading-card {
+  width: min(420px, 100%);
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 28px;
+  box-shadow: var(--shadow-lg);
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.loading-brand-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.loading-brand-text {
+  font-family: var(--font-display);
+  font-size: 22px;
+  font-weight: 650;
+  letter-spacing: -0.04em;
+  color: var(--ink);
+}
+.loading-mark {
+  animation: cl-pulse 2.2s ease-in-out infinite;
+}
+.loading-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  padding: 14px;
+  border-radius: 14px;
+  background: var(--paper);
+  border: 1px solid var(--line);
+}
+.loading-mini-card {
+  position: relative;
+  overflow: hidden;
+  border-radius: 12px;
+  padding: 14px;
+  background: var(--card-emerald);
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.loading-mini-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.14) 50%,
+    transparent 100%
+  );
+  animation: cl-shimmer 1.8s ease-in-out infinite;
+}
+.loading-chip {
+  width: 28px;
+  height: 20px;
+  border-radius: 4px;
+  background: linear-gradient(135deg, #f4e2b8, #c4a05c);
+  opacity: 0.9;
+}
+.loading-lines {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.loading-line {
+  display: block;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.22);
+}
+.loading-line.short {
+  width: 44%;
+}
+.loading-line.long {
+  width: 72%;
+}
+.loading-meter {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+.loading-meter-fill {
+  width: 34%;
+  height: 100%;
+  border-radius: 999px;
+  background: #6ee7b7;
+}
+.loading-skeleton-rows {
+  display: flex;
+  gap: 8px;
+}
+.loading-skel-pill {
+  flex: 1;
+  height: 10px;
+  border-radius: 999px;
+  background: var(--line);
+}
+.loading-skel-pill.wide {
+  flex: 1.6;
+}
+.loading-copy h1 {
+  font-size: 18px;
+  line-height: 1.35;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+}
+.loading-copy p {
+  margin-top: 4px;
+  font-size: 13px;
+  color: var(--muted);
+}
+.loading-bar {
+  height: 4px;
+  border-radius: 999px;
+  background: var(--mint-light);
+  overflow: hidden;
+}
+.loading-bar-fill {
+  width: 42%;
+  height: 100%;
+  border-radius: 999px;
+  background: var(--green);
+  animation: cl-indeterminate 1.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+@keyframes cl-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+@keyframes cl-indeterminate {
+  0% {
+    transform: translateX(-110%);
+  }
+  100% {
+    transform: translateX(260%);
+  }
+}
+@keyframes cl-pulse {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(35, 103, 78, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 0 6px rgba(35, 103, 78, 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .loading-mark,
+  .loading-mini-card::after,
+  .loading-bar-fill {
+    animation: none;
+  }
+}
+
+/* Page-Specific Skeleton Loading */
+.skel {
+  display: block;
+  width: 100%;
+  height: 16px;
+  border-radius: 10px;
+  background: linear-gradient(
+    90deg,
+    var(--paper) 0%,
+    var(--mint-light) 45%,
+    var(--paper) 90%
+  );
+  background-size: 200% 100%;
+  animation: cl-skel-wave 1.5s ease-in-out infinite;
+}
+.skel-card-rect {
+  border-radius: 16px;
+}
+.skel-page {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+.skel-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.skel-row-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+.skel-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+}
+.skel-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+@keyframes cl-skel-wave {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+@media (max-width: 900px) {
+  .skel-grid-3,
+  .skel-grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .skel {
+    animation: none;
+  }
+}

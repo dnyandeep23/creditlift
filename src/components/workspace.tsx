@@ -9,6 +9,7 @@ import { usePathname, useRouter } from "next/navigation";
 import { clearDemo } from "@/lib/demo-storage";
 import { signIn, signOut } from "next-auth/react";
 import { I, NumberField } from "./ui";
+import LoadingScreen from "./loading-screen";
 import Dialog from "./dialog";
 import LiftTip from "./lift-tip";
 import {
@@ -262,6 +263,7 @@ function WorkspaceContent({
     email: false,
   }));
   const [ready, setReady] = useState(false);
+  const [needsProfile, setNeedsProfile] = useState(false);
   const [config, setConfig] = useState<Config>({
     demo: authMode === "demo",
     name: null,
@@ -408,10 +410,13 @@ function WorkspaceContent({
               email: profile.preferences.email,
             });
             if (!profile.profile) {
+              setNeedsProfile(true);
               draftReady.current = true;
               setEditing({ ...blank, name: c.name || "" });
               if (window.location.pathname !== "/profile")
                 router.replace("/profile");
+            } else {
+              setNeedsProfile(false);
             }
           }
         }
@@ -469,6 +474,11 @@ function WorkspaceContent({
     document.addEventListener("keydown", closeOnEscape);
     return () => document.removeEventListener("keydown", closeOnEscape);
   }, [chatOpen]);
+  useEffect(() => {
+    if (ready && needsProfile && page !== "profile") {
+      router.replace("/profile");
+    }
+  }, [ready, needsProfile, page, router]);
   useEffect(() => {
     if (page !== "profile") {
       draftReady.current = false;
@@ -539,6 +549,7 @@ function WorkspaceContent({
     try {
       const valid = profileSchema.parse(editing);
       await api("profile", "PUT", valid);
+      setNeedsProfile(false);
       setStore((s) =>
         config.demo && valid.dataSource !== s.profile.dataSource
           ? {
@@ -898,12 +909,8 @@ function WorkspaceContent({
         </section>
       </main>
     );
-  if (!ready)
-    return (
-      <main className="loading" role="status">
-        Opening your workspace…
-      </main>
-    );
+  if (!ready || (needsProfile && page !== "profile"))
+    return <LoadingScreen page={needsProfile ? "profile" : page} />;
   const actionRows = (items: Action[], inPlan = false) =>
     items.map((item) => {
       const saved = store.actions.find((x) => x.id === item.id);
@@ -1468,18 +1475,31 @@ function WorkspaceContent({
             </>
           )}
           {page === "profile" && (
-            <ProfileWizard
-              demo={config.demo}
-              editing={editing}
-              setEditing={setEditing}
-              saveProfile={() => saveProfile()}
-              busy={busy}
-              importNotice={importNotice}
-              uploadRef={uploadRef}
-              importPdf={importPdf}
-              error={error}
-              onCancel={() => router.push("/overview")}
-            />
+            <>
+              {needsProfile && (
+                <div className="demo-banner" role="status">
+                  <span>
+                    <I name="user-circle-plus" />
+                    Welcome to CreditLift! Complete your financial profile below
+                    to unlock your credit overview and repayment plan.
+                  </span>
+                </div>
+              )}
+              <ProfileWizard
+                demo={config.demo}
+                editing={editing}
+                setEditing={setEditing}
+                saveProfile={() => saveProfile()}
+                busy={busy}
+                importNotice={importNotice}
+                uploadRef={uploadRef}
+                importPdf={importPdf}
+                error={error}
+                onCancel={() =>
+                  needsProfile ? router.push("/profile") : router.push("/overview")
+                }
+              />
+            </>
           )}
           {page === "credit-health" && (
             <>
