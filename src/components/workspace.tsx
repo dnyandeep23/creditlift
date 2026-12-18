@@ -246,7 +246,7 @@ function WorkspaceContent({
     clearDemo();
     if (login) {
       await signIn("google", { redirectTo: "/overview" });
-    } else window.location.replace("/overview");
+    } else window.location.replace("/");
   }
 
   const pathname = usePathname();
